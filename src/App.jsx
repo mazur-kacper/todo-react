@@ -24,17 +24,22 @@ function App() {
   }
 
   return (
-    <div>
-      <h1>Todo App</h1>
+    <div className="flex flex-col items-center gap-4 bg-gray-100 p-4">
+      <h1 className="text-3xl font-bold text-blue-500">Todo App</h1>
       <input
         value={input}
         onChange={(e) => setInput(e.target.value)}
         placeholder="Add todo..."
       />
-      <button onClick={addTodo}>Add</button>
+      <button onClick={addTodo} className="bg-green-400 px-5 py-2 rounded-lg">
+        Add
+      </button>
 
       {todos.map((todo, index) => (
-        <div key={index}>
+        <div
+          key={index}
+          className="flex items-center justify-between w-full max-w-md bg-white p-3 rounded-lg shadow"
+        >
           <p
             style={{
               textDecoration: todo.completed ? "line-through" : "none",
@@ -44,7 +49,12 @@ function App() {
           >
             {todo.text}
           </p>
-          <button onClick={() => removeTodo(index)}>Delete</button>
+          <button
+            className="bg-red-400 px-3 py-1 rounded-lg"
+            onClick={() => removeTodo(index)}
+          >
+            Delete
+          </button>
         </div>
       ))}
     </div>
